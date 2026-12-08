@@ -3,7 +3,7 @@ using System.Threading.Channels;
 
 namespace AsyncSnapshotPipelineDemo;
 
-public sealed class AsyncBatchStore(int partitionCount, int maxBatchSize = 8)
+public sealed class AsyncBatchStore(int partitionCount, int maxBatchSize = 20)
 {
     private readonly Channel<StorageEntry>[] _partitions = Enumerable.Range(0, partitionCount)
         .Select(_ => Channel.CreateBounded<StorageEntry>(new BoundedChannelOptions(256)
@@ -50,7 +50,7 @@ public sealed class AsyncBatchStore(int partitionCount, int maxBatchSize = 8)
         {
             while (reader.TryRead(out var entry))
             {
-                // 同一批次相同 Key 只保留最后值，减少无意义的存储写入。
+                // 同一批次相同 Key 只保留最后值，减少无意义的存储写入。(随业务逻辑定)
                 batch[entry.Key] = entry;
                 if (batch.Count >= maxBatchSize)
                 {
@@ -59,7 +59,7 @@ public sealed class AsyncBatchStore(int partitionCount, int maxBatchSize = 8)
                 }
             }
 
-            if (batch.Count > 0 && DateTimeOffset.UtcNow - lastFlush >= TimeSpan.FromMilliseconds(150))
+            if (batch.Count > 0 && DateTimeOffset.UtcNow - lastFlush >= TimeSpan.FromSeconds(10))
             {
                 await FlushAsync(batch, cancellationToken);
                 lastFlush = DateTimeOffset.UtcNow;

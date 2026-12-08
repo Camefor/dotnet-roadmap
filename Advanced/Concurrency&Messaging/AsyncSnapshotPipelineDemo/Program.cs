@@ -6,7 +6,7 @@ public static class Program
 {
     public static async Task Main()
     {
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromMinutes(10));
         var source = new SourceCoordinator([
             new GeneratedEventSource("mq-primary", priority: 100, seed: 7),
             new GeneratedEventSource("api-fallback", priority: 50, seed: 11)

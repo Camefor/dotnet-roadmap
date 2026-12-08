@@ -18,9 +18,12 @@ public sealed class SnapshotProcessor(int partitionCount, AsyncBatchStore store)
             }))
             .ToArray();
 
+        // Select(...).ToArray() 里的 ToArray() 是必须的。Select 是惰性的，如果不ToArray() / 不枚举，
+        // ConsumePartitionAsync 根本不会被调用；ToArray() 强制枚举，把 3 个消费者全部启动，然后收集成 Task[]。
         var consumers = partitions.Select((partition, index) => ConsumePartitionAsync(
             partition.Reader, index, cancellationToken)).ToArray();
 
+        // 无锁并发队列partitions分区通道
         await foreach (var item in input.ReadAllAsync(cancellationToken))
         {
             var partition = (item.EntityId.GetHashCode() & int.MaxValue) % _partitionCount;
@@ -35,6 +38,13 @@ public sealed class SnapshotProcessor(int partitionCount, AsyncBatchStore store)
         await Task.WhenAll(consumers);
     }
 
+    /// <summary>
+    /// 模拟消费者处理数据，暴露只读的Reader端（封装写入权）
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="partition"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     private async Task ConsumePartitionAsync(
         ChannelReader<RawEvent> input,
         int partition,

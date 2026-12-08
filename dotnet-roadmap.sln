@@ -140,6 +140,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TcpFramingAndConcurrentSend
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Concurrency&Messaging", "Concurrency&Messaging", "{80D43CD0-4C2F-46D3-949C-227FB4D70010}"
+	ProjectSection(SolutionItems) = preProject
+		Advanced\Concurrency&Messaging\README.md = Advanced\Concurrency&Messaging\README.md
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChannelDemo", "Advanced\Concurrency&Messaging\Threading.Channels\ChannelDemo\ChannelDemo.csproj", "{592638B6-0F05-2828-5F64-B28689646036}"
 EndProject
