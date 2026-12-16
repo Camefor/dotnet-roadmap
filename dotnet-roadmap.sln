@@ -148,6 +148,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChannelDemo", "Advanced\Con
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AsyncSnapshotPipelineDemo", "Advanced\Concurrency&Messaging\AsyncSnapshotPipelineDemo\AsyncSnapshotPipelineDemo.csproj", "{B6066B2F-84E9-8E02-F052-DE8CE9400901}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RedisLeaseFencingDemo", "RedisLeaseFencingDemo", "{EF4892D5-E7C4-4E2F-A1C2-B17290F1CAE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedisLeaseFencingDemo", "DataBase\RedisLeaseFencingDemo\RedisLeaseFencingDemo.csproj", "{46F633A0-5999-F33A-71BD-E65A8346809F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -310,6 +314,10 @@ Global
 		{B6066B2F-84E9-8E02-F052-DE8CE9400901}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B6066B2F-84E9-8E02-F052-DE8CE9400901}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B6066B2F-84E9-8E02-F052-DE8CE9400901}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46F633A0-5999-F33A-71BD-E65A8346809F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46F633A0-5999-F33A-71BD-E65A8346809F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46F633A0-5999-F33A-71BD-E65A8346809F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46F633A0-5999-F33A-71BD-E65A8346809F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -376,6 +384,8 @@ Global
 		{80D43CD0-4C2F-46D3-949C-227FB4D70010} = {30B8BAB7-AA37-4A25-AEB4-473E6E7B9E2D}
 		{592638B6-0F05-2828-5F64-B28689646036} = {80D43CD0-4C2F-46D3-949C-227FB4D70010}
 		{B6066B2F-84E9-8E02-F052-DE8CE9400901} = {80D43CD0-4C2F-46D3-949C-227FB4D70010}
+		{EF4892D5-E7C4-4E2F-A1C2-B17290F1CAE6} = {CE08C5BB-A4C5-4333-B2FA-A7A8A1BC0686}
+		{46F633A0-5999-F33A-71BD-E65A8346809F} = {EF4892D5-E7C4-4E2F-A1C2-B17290F1CAE6}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {434CCC68-8427-4BB7-9841-FA5DC0669DB4}
